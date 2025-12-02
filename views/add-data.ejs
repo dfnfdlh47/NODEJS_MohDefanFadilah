@@ -1,0 +1,95 @@
+<div class="container mt-3">
+    <div class="row">
+        <div class="col-md-6">
+          <h2>Form Tambah Data Siswa</h2>  
+
+          <% if (typeof errors != 'undefined') { %>
+           <div class="alert alert-danger" role="alert">
+            <ul>
+              <% errors.forEach(error => { %>
+                <li><%= error.msg %></li>     
+              <% }) %>
+            </ul>
+           </div>
+          <% } %>
+
+
+          <form method="post" action="/data">
+          <div class="mb-3">
+            <label for="nama" class="form-label">Nama</label>
+            <input type="text" class="form-control" id="nama" name="nama" required>
+          </div>
+
+
+          <div class="mb-3">
+            <label for="jk" class="form-label">JK</label>
+        <select class="form-select" id="jk" name="jk" required>
+            <option value="L">L</option>
+            <option value="P">P</option>
+        </select>
+          </div>
+
+
+          <div class="mb-3">
+            <label for="nisn" class="form-label">NISN</label>
+            <input type="number" class="form-control" id="nisn" name="nisn" required>
+          </div>
+
+
+          <div class="mb-3">
+            <label for="nik" class="form-label">NIK</label>
+            <input type="number" class="form-control" id="nik" name="nik" required>
+          </div>
+
+
+          <div class="mb-3">
+            <label for="nokk" class="form-label">No. KK</label>
+            <input type="number" class="form-control" id="nokk" name="nokk" required>
+          </div>
+
+
+          <div class="mb-3">
+            <label for="tingkat" class="form-label">Tingkat Kelas Saat Ini</label>
+            <select class="form-select" id="tingkat" name="tingkat" required>
+                <option value="X">X</option>
+                <option value="XI">XI</option>
+                <option value="XII">XII</option>
+            </select>
+          </div>
+
+
+          <div class="mb-3">
+            <label for="rombel" class="form-label">Rombel</label>
+          <select class="form-select" id="rombel" name="rombel" required>
+            <option value="PPLG 1">PPLG 1</option>
+            <option value="PPLG 2">PPLG 2</option>
+            <option value="RPL 1">RPL 1</option>
+            <option value="RPL 2">RPL 2</option>
+        </select>
+          </div>
+
+
+          <div class="mb-3">
+            <label for="tgl_masuk" class="form-label">Tgl Masuk</label>
+            <input type="date" class="form-control" id="tgl_masuk" name="tgl_masuk" required>
+          </div>
+
+
+          <div class="mb-3">
+            <label for="terdaftar" class="form-label">Terdaftar Sebagai</label>
+            <select class="form-select" id="terdaftar" name="terdaftar" required>
+            <option value="Siswa Baru">Siswa Baru</option>
+            <option value="Pindahan">Pindahan</option>
+        </select>
+          </div>
+
+          
+          <div class="mb-3">
+            <label for="ttl" class="form-label">Tempat Lahir</label>
+            <input type="text" class="form-control" id="ttl" name="ttl" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Tambah Data Siswa</button>
+        </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+<div class="container mt-3">
+    <div class="row">
+        <div class="col-md-6">
+          <h2>Form Ubah Data Siswa</h2>  
+
+          <% if (nisnWarning) { %>
+                <div class="alert alert-warning" role="alert">
+                    <%= nisnWarning %>
+                </div>
+            <% } %>
+
+          <% if (typeof errors != 'undefined') { %>
+           <div class="alert alert-danger" role="alert">
+            <ul>
+              <% errors.forEach(error => { %>
+                <li><%= error.msg %></li>     
+              <% }) %>
+            </ul>
+           </div>
+          <% } %>
+
+
+          <form method="post" action="/data?_method=PUT">
+            <input type="hidden" name="_id" value="<%= data._id %>" />
+            <input type="hidden" name="oldNama" value="<%= data.oldNama || data.nama %>"/>
+            <div class="mb-3">
+                <label for="nama" class="form-label">Nama</label>
+                <input type="text" class="form-control" id="nama" name="nama" required value="<%= data.nama %>">
+            </div>
+            <div class="mb-3">
+                <label for="jk" class="form-label">JK</label>
+                <select class="form-select" id="jk" name="jk" required value="<%= data.jk %>">
+                    <option value="L" <% if (data.jk === 'L') { %>selected<% } %>>L</option>
+                    <option value="P" <% if (data.jk === 'P') { %>selected<% } %>>P</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="nisn" class="form-label">NISN</label>
+                <input type="number" class="form-control" id="nisn" name="nisn" required value="<%= data.nisn %>"/>
+            </div>
+            <div class="mb-3">
+                <label for="nik" class="form-label">NIK</label>
+                <input type="number" class="form-control" id="nik" name="nik" required value="<%= data.nik %>"/>
+            </div>
+            <div class="mb-3">
+                <label for="nokk" class="form-label">No. KK</label>
+                <input type="number" class="form-control" id="nokk" name="nokk" required value="<%= data.nokk %>"/>
+            </div>
+            <div class="mb-3">
+                <label for="tingkat" class="form-label">Tingkat Kelas Saat Ini</label>
+                <select class="form-select" id="tingkat" name="tingkat" required value="<%= data.tingkat %>">
+                    <option value="X" <% if (data.tingkat === 'X') { %>selected<% } %>>X</option>
+                    <option value="XI" <% if (data.tingkat === 'XI') { %>selected<% } %>>XI</option>
+                    <option value="XII" <% if (data.tingkat === 'XII') { %>selected<% } %>>XII</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="rombel" class="form-label">Rombel</label>
+                 <select class="form-select" id="rombel" name="rombel" required value="<%= data.rombel %>">
+                    <option value="PPLG 1" <% if (data.rombel === 'PPLG 1') { %>selected<% } %>>PPLG 1</option>
+                    <option value="PPLG 2" <% if (data.rombel === 'PPLG 2') { %>selected<% } %>>PPLG 2</option>
+                    <option value="RPL 1" <% if (data.rombel === 'RPL 1') { %>selected<% } %>>RPL 1</option>
+                    <option value="RPL 2" <% if (data.rombel === 'RPL 2') { %>selected<% } %>>RPL 2</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="tgl_masuk" class="form-label">Tgl Masuk</label>
+               <input type="date" class="form-control" id="tgl_masuk" name="tgl_masuk" required value="<%= (data.tgl_masuk instanceof Date) ? data.tgl_masuk.toISOString().split('T')[0] : data.tgl_masuk %>"/>
+
+            </div>
+            <div class="mb-3">
+                <label for="terdaftar" class="form-label">Terdaftar Sebagai</label>
+                <select class="form-select" id="terdaftar" name="terdaftar" required value="<%= data.terdaftar %>">
+                    <option value="Siswa Baru" <% if (data.terdaftar === 'Siswa Baru') { %>selected<% } %>>Siswa Baru</option>
+                    <option value="Pindahan" <% if (data.terdaftar === 'Pindahan') { %>selected<% } %>>Pindahan</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="ttl" class="form-label">Tempat Lahir</label>
+                <input type="text" class="form-control" id="ttl" name="ttl" required value="<%= data.ttl %>"/>
+            </div>
+            <button type="submit" class="btn btn-primary">Ubah Data Siswa</button>
+            </form>
+        </div>
+    </div>
+</div>

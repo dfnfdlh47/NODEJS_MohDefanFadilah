@@ -1,0 +1,65 @@
+<div class="container mt-3">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Daftar Data Siswa</h2>
+
+            <a href="/data/add" class="btn btn-primary mb-2">Tambah Data Siswa</a>
+
+            <% if (msg.length !== 0) { %>
+             <div class="alert alert-success" role="alert"><%= msg %></div>
+            <% } %>
+
+            <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">No</th>
+              <th scope="col">Nama</th>
+              <th scope="col">JK</th>
+              <th scope="col">NISN</th>
+              <th scope="col">NIK</th>
+              <th scope="col">No. KK</th>
+              <th scope="col">Tingkat Kelas Saat Ini</th>
+              <th scope="col">Rombel</th>
+              <th scope="col">Tgl Masuk</th>
+              <th scope="col">Terdaftar Sebagai</th>
+              <th scope="col">Tempat Lahir</th>
+              <th scope="col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (siswa.length === 0) { %>
+              <tr>
+                <td colspan="12">
+                  <div class="alert alert-danger fw-bold" role="alert">
+                        Data siswa masih kosong. 
+                        </div>
+                </td>
+              </tr>
+            <% } %>
+            <% siswa.forEach((data, i) => { i++ %>
+              <tr>
+              <th scope="row"><%= i++ %></th>
+              <td><%= data.nama %></td>
+              <td><%= data.jk%></td>
+              <td><%= data.nisn%></td>
+              <td><%= data.nik%></td>
+              <td><%= data.nokk%></td>
+              <td><%= data.tingkat%></td>
+              <td><%= data.rombel%></td>
+              <td><%= data.tgl_masuk.toISOString().split('T')[0]%></td>
+              <td><%= data.terdaftar%></td>
+              <td><%= data.ttl%></td>
+              <td>
+                <a href="/data/edit/<%= data.nisn %>" class="btn btn-info badge">Edit</a>
+                        <form action="/data?_method=DELETE" method="post" class="d-inline">
+                            <input type="hidden" name="nisn" value="<%= data.nisn %>"/>
+                            <button type="submit" class="btn btn-danger badge" onclick="return confirm('yakin?')">Hapus</button>
+                        </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        </div>
+    </div>
+</div>

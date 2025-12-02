@@ -1,0 +1,34 @@
+<div class="container mt-3">
+    <div class="row">
+        <div class="col-md-8">
+            <h2>Detail Data</h2>
+            <% if (!data) { %>
+             <div class="alert alert-danger fw-bold" role="alert">
+                Data siswa tidak ada. <br>
+                <a href="/data" class="alert-link fw-normal">&laquo; kembali ke daftar siswa</a>. 
+                </div>
+            <% } else { %>
+            <div class="card" style="width: 18rem;">
+            <div class="card-body">
+                <h5 class="card-title"><%= data.nama %></h5>
+                <p class="card-text"><%= data.jk %></p>
+                <p class="card-text"><%= data.nisn %></p>
+                <p class="card-text"><%= data.nik %></p>
+                <p class="card-text"><%= data.nokk %></p>
+                <p class="card-text"><%= data.tingkat %></p>
+                <p class="card-text"><%= data.rombel %></p>
+                <p class="card-text"><%= data.tgl_masuk %></p>
+                <p class="card-text"><%= data.terdaftar %></p>
+                <p class="card-text"><%= data.ttl %></p>
+                <a href="/data/edit/<%= data.nama %>" class="btn btn-info badge">Edit</a>
+                <form action="/data?_method=DELETE" method="post" class="d-inline">
+                    <input type="hidden" name="nama" value="<%= data.nama %>"/>
+                    <button type="submit" class="btn btn-danger badge" onclick="return confirm('yakin?')">Hapus</button>
+                </form>
+                <a href="/data" class="card-link d-block mt-3">&laquo; Kembali ke daftar siswa</a>
+            </div>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</div>
